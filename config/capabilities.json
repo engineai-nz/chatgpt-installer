@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedAt": "2026-08-02",
+  "recheckBeforeEveryEngagement": true,
+  "capabilities": [
+    {
+      "id": "desktop-windows",
+      "label": "ChatGPT desktop app for Windows",
+      "evidenceStatus": "verified-docs",
+      "availability": "documented",
+      "automation": "approval-gated",
+      "claim": "OpenAI documents a Windows desktop app and a winget install command using Microsoft Store ID 9PLM9XGG6VKS.",
+      "source": "https://learn.chatgpt.com/docs/windows/windows-app"
+    },
+    {
+      "id": "desktop-macos",
+      "label": "ChatGPT desktop app for macOS",
+      "evidenceStatus": "verified-docs",
+      "availability": "documented",
+      "automation": "operator-guided",
+      "claim": "OpenAI's app guide links the official ChatGPT download page for macOS and Windows.",
+      "source": "https://learn.chatgpt.com/docs/app"
+    },
+    {
+      "id": "chatgpt-web",
+      "label": "ChatGPT on the web",
+      "evidenceStatus": "verified-docs",
+      "availability": "documented",
+      "automation": "operator-guided",
+      "claim": "ChatGPT can be used on the web as a separate surface from the desktop app.",
+      "source": "https://learn.chatgpt.com/docs/quickstart"
+    },
+    {
+      "id": "chatgpt-work",
+      "label": "ChatGPT Work",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "not-automated",
+      "claim": "ChatGPT Work is documented, but the operator must verify live plan, region, rollout, device, and workspace availability.",
+      "source": "https://learn.chatgpt.com/docs/get-started-with-work"
+    },
+    {
+      "id": "projects",
+      "label": "Projects and chats",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "operator-guided",
+      "claim": "Projects organize related chats and context; live product behavior and workspace policy must be checked.",
+      "source": "https://learn.chatgpt.com/docs/projects"
+    },
+    {
+      "id": "codex",
+      "label": "Codex",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "operator-guided",
+      "claim": "Codex is a distinct local and cloud work surface. Use it only when local folders, code, or technical tools are in scope, and verify live plan and workspace availability.",
+      "source": "https://learn.chatgpt.com/docs/quickstart"
+    },
+    {
+      "id": "permission-modes",
+      "label": "Permission modes",
+      "evidenceStatus": "verified-docs",
+      "availability": "documented",
+      "automation": "not-automated",
+      "claim": "OpenAI recommends Ask for approval for most work; other modes require deliberate enablement and do not remove the need for review.",
+      "source": "https://learn.chatgpt.com/docs/permission-modes"
+    },
+    {
+      "id": "computer-use",
+      "label": "Computer Use",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "not-automated",
+      "claim": "Computer Use is documented for supported regions on macOS and Windows with ChatGPT Work and Codex; system and app approvals remain separate.",
+      "source": "https://learn.chatgpt.com/docs/computer-use"
+    },
+    {
+      "id": "browser",
+      "label": "Built-in Browser",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "not-automated",
+      "claim": "Browser is a desktop-app surface and is not available in Codex CLI or the IDE extension; verify live plan and workspace availability.",
+      "source": "https://learn.chatgpt.com/docs/browser"
+    },
+    {
+      "id": "chrome-extension",
+      "label": "Chrome extension",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "not-automated",
+      "claim": "The extension can use an existing signed-in Chrome profile and requests broad browser permissions; verify live availability and customer workspace policy.",
+      "source": "https://learn.chatgpt.com/docs/chrome-extension"
+    },
+    {
+      "id": "connectors",
+      "label": "Apps and connectors",
+      "evidenceStatus": "verified-docs",
+      "availability": "conditional",
+      "automation": "not-automated",
+      "claim": "Connector-backed capability can be governed by workspace administrators; every live connector and scope must be verified in the customer workspace.",
+      "source": "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors"
+    }
+  ]
+}

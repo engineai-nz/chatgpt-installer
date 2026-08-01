@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0",
+  "workflowId": "engineai-chatgpt-onboarding-v1",
+  "title": "ChatGPT onboarding",
+  "routes": ["fresh", "existing", "web-only"],
+  "platforms": ["windows", "macos", "web"],
+  "deviceManagement": ["customer-owned", "managed", "unknown"],
+  "customerApprovalRoles": ["customer-sponsor", "device-owner", "account-owner", "it-admin", "workflow-owner"],
+  "phases": [
+    {
+      "id": "scope",
+      "title": "Scope and ownership",
+      "purpose": "Name the outcome, account owner, device owner, workspace, exclusions, and stop conditions before touching the machine.",
+      "tasks": [
+        "Choose fresh, existing, or web-only route",
+        "Confirm the device is customer-owned or record managed-device status",
+        "Confirm no credentials or customer identifiers will enter the session record"
+      ],
+      "gates": [
+        {
+          "id": "engagement-scope",
+          "label": "Customer sponsor approves the bounded onboarding scope",
+          "ownerRoles": ["customer-sponsor"],
+          "required": true
+        },
+        {
+          "id": "managed-device-it",
+          "label": "IT administrator approves work on the managed device",
+          "ownerRoles": ["it-admin"],
+          "requiredWhen": {"deviceManagement": ["managed", "unknown"]}
+        }
+      ]
+    },
+    {
+      "id": "preflight",
+      "title": "Machine preflight",
+      "purpose": "Run the redacted assessment, resolve block findings, and select the smallest suitable route.",
+      "tasks": [
+        "Run the read-only assessment",
+        "Review operating system, architecture, disk, memory, browser, installer, and management findings",
+        "Record fresh, existing, web-only, or managed-review recommendation"
+      ],
+      "gates": []
+    },
+    {
+      "id": "install",
+      "title": "Desktop install or existing-install audit",
+      "purpose": "Install from an official source only, or preserve and verify the current app without reinstalling it.",
+      "appliesToRoutes": ["fresh", "existing"],
+      "tasks": [
+        "Show the customer the official source and planned action",
+        "For existing installs, preserve current state and record warnings",
+        "Open the app manually and verify it starts"
+      ],
+      "gates": [
+        {
+          "id": "software-install",
+          "label": "Device owner approves the named software installation",
+          "ownerRoles": ["device-owner", "it-admin"],
+          "requiredWhen": {"route": ["fresh"]}
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Identity and workspace",
+      "purpose": "The customer signs in and verifies the exact account and workspace on every required surface.",
+      "tasks": [
+        "Customer enters credentials and MFA privately",
+        "Compare desktop, web, and mobile identity where required",
+        "Run a unique harmless chat continuity test"
+      ],
+      "gates": [
+        {
+          "id": "account-workspace",
+          "label": "Account owner selects and verifies the account and workspace",
+          "ownerRoles": ["account-owner"],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "title": "Permissions and local work",
+      "purpose": "Start with Ask for approval and attach only the narrowest approved local folder when Codex is in scope.",
+      "tasks": [
+        "Set or verify Ask for approval",
+        "Confirm whether Codex and a local folder are actually required",
+        "Keep Full access outside baseline onboarding"
+      ],
+      "gates": [
+        {
+          "id": "local-folder-access",
+          "label": "Data owner approves the exact local folder boundary",
+          "ownerRoles": ["device-owner", "workflow-owner"],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "browser-computer-use",
+      "title": "Browser and Computer Use",
+      "purpose": "Verify live availability, prefer structured access, and test the narrowest visual-control path on public data.",
+      "tasks": [
+        "Check the live product, region, device, and workspace policy",
+        "Use built-in Browser before Chrome unless an existing signed-in profile is necessary",
+        "Run one public read-only test with a one-time approval"
+      ],
+      "gates": [
+        {
+          "id": "computer-use-permission",
+          "label": "Device owner approves the required system and app permissions",
+          "ownerRoles": ["device-owner", "it-admin"],
+          "optional": true
+        },
+        {
+          "id": "chrome-extension-permission",
+          "label": "Account owner reviews Chrome extension permissions and profile",
+          "ownerRoles": ["account-owner", "it-admin"],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "connectors",
+      "title": "Safe connectors",
+      "purpose": "Connect one service at a time and prove a harmless read before any write is considered.",
+      "tasks": [
+        "Name the workflow, provider account, data owner, scopes, and revocation path",
+        "Customer completes OAuth and MFA privately",
+        "Run one customer-approved harmless read",
+        "Keep sends, edits, deletes, migrations, purchases, and production writes deferred"
+      ],
+      "gates": [
+        {
+          "id": "connector-access",
+          "label": "Account and data owner approve the named connector scopes",
+          "ownerRoles": ["account-owner", "workflow-owner"],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "first-workflow",
+      "title": "First valuable workflow",
+      "purpose": "Prove one reviewable outcome using copies, drafts, or public/read-only data.",
+      "tasks": [
+        "Select one workflow and source of truth",
+        "Run it on a copy, draft, sandbox, or read-only source",
+        "Customer reviews names, dates, money, commitments, recipients, and totals"
+      ],
+      "gates": [
+        {
+          "id": "workflow-acceptance",
+          "label": "Workflow owner accepts the test result or records the gap",
+          "ownerRoles": ["workflow-owner"],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Recovery and handover",
+      "purpose": "Leave the customer able to stop, revoke, recover, and request support without Engine AI retaining access.",
+      "tasks": [
+        "Show how to stop an action and revoke every enabled access path",
+        "Confirm no remote access, credentials, or test data remain with the operator",
+        "Export the redacted decision record and assign each open item"
+      ],
+      "gates": [
+        {
+          "id": "handover-acceptance",
+          "label": "Customer sponsor accepts the handover and open-item list",
+          "ownerRoles": ["customer-sponsor"],
+          "required": true
+        }
+      ]
+    }
+  ]
+}

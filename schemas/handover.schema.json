@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/engineai-nz/chatgpt-installer/schemas/handover.schema.json",
+  "title": "Engine AI ChatGPT redacted handover",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "exportedAt", "route", "platform", "deviceManagement", "teamSize", "gateSummary", "openItems"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "exportedAt": {"type": "string", "format": "date-time"},
+    "route": {"enum": ["fresh", "existing", "web-only"]},
+    "platform": {"enum": ["windows", "macos", "web"]},
+    "deviceManagement": {"enum": ["customer-owned", "managed", "unknown"]},
+    "teamSize": {"type": "integer", "minimum": 1, "maximum": 10000},
+    "gateSummary": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "openItems": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 240}
+    }
+  }
+}

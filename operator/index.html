@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Engine AI · ChatGPT onboarding</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#workflow">Skip to workflow</a>
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">E</div>
+        <p class="eyebrow">Engine AI operator system</p>
+        <span class="status-pill">Local only</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Set up useful AI.<br><span>Keep the customer in control.</span></h1>
+          <p class="lede">A live, approval-led runbook for ChatGPT Desktop, web, Work, Codex, browser access, connectors, recovery, and handover.</p>
+        </div>
+        <aside class="first-action" aria-labelledby="first-action-title">
+          <p class="step-label">Start here</p>
+          <h2 id="first-action-title">Choose the route before touching the machine.</h2>
+          <p>Run the read-only assessment first. A managed or uncertain device pauses at IT approval.</p>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="setup-panel" aria-labelledby="setup-title">
+        <div>
+          <p class="step-label">Session shape</p>
+          <h2 id="setup-title">No customer identity required</h2>
+          <p class="muted">This playbook records roles and decisions only. Never enter names, email addresses, credentials, MFA codes, account IDs, or customer data.</p>
+        </div>
+        <div class="setup-grid">
+          <label>
+            Route
+            <select id="route-select">
+              <option value="fresh">Fresh desktop install</option>
+              <option value="existing">Existing install audit</option>
+              <option value="web-only">Web only</option>
+            </select>
+          </label>
+          <label>
+            Platform
+            <select id="platform-select">
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="web">Web</option>
+            </select>
+          </label>
+          <label>
+            Device
+            <select id="device-select">
+              <option value="customer-owned">Customer-owned</option>
+              <option value="managed">Managed by IT</option>
+              <option value="unknown">Unknown</option>
+            </select>
+          </label>
+          <label>
+            Seats in this stage
+            <input id="team-size" type="number" min="1" max="10000" value="1" inputmode="numeric">
+          </label>
+        </div>
+      </section>
+
+      <section class="control-strip" aria-label="Session progress">
+        <div class="progress-copy">
+          <span id="progress-label">0% complete</span>
+          <span id="blocker-label">Required gates are still open</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+        <div class="actions">
+          <button id="export-button" class="button primary" type="button">Export handover</button>
+          <button id="reset-button" class="button secondary" type="button">Reset session</button>
+        </div>
+      </section>
+
+      <div class="safety-banner" role="note">
+        <strong>Standing stop rule</strong>
+        <span>No install, sign-in, OAuth, permission, purchase, connector, send, write, delete, migration, or production change without the named customer owner.</span>
+      </div>
+
+      <section id="workflow" class="workflow-layout" aria-label="Onboarding workflow">
+        <nav class="phase-nav" aria-label="Workflow phases">
+          <p class="step-label">Nine phases</p>
+          <ol id="phase-nav-list"></ol>
+        </nav>
+        <div id="phase-list" class="phase-list" aria-live="polite"></div>
+      </section>
+
+      <section class="evidence-panel" aria-labelledby="evidence-title">
+        <div class="evidence-heading">
+          <div>
+            <p class="step-label">Live product boundary</p>
+            <h2 id="evidence-title">Documented does not mean entitled</h2>
+          </div>
+          <p id="evidence-date" class="evidence-date"></p>
+        </div>
+        <p class="muted">Recheck the customer's live app, plan, region, rollout, device, and workspace policy before every engagement.</p>
+        <div id="capability-list" class="capability-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Engine AI · Operator-supervised pilot · Progress stays in this browser until you export or reset it.</p>
+    </footer>
+
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

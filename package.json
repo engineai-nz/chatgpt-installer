@@ -1,0 +1,15 @@
+{
+  "name": "@engineai/chatgpt-installer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Approval-gated ChatGPT onboarding installer and operator system.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node operator/cli.mjs validate && node --check operator/cli.mjs && node --check operator/app.mjs && bash -n installer/assess.sh installer/install.sh tests/test-assess-sh.sh tests/test-install-sh.sh",
+    "test": "npm run check && node --test tests/*.test.mjs && bash tests/test-assess-sh.sh && bash tests/test-install-sh.sh && bash tests/test-windows-powershell.sh",
+    "playbook": "node operator/cli.mjs serve"
+  }
+}

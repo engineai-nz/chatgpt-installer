@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/engineai-nz/chatgpt-installer/schemas/session.schema.json",
+  "title": "Engine AI ChatGPT onboarding session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sessionId", "createdAt", "updatedAt", "route", "platform", "deviceManagement", "teamSize", "gates"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "sessionId": {"type": "string", "pattern": "^session-[a-f0-9-]{36}$"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "updatedAt": {"type": "string", "format": "date-time"},
+    "route": {"enum": ["fresh", "existing", "web-only"]},
+    "platform": {"enum": ["windows", "macos", "web"]},
+    "deviceManagement": {"enum": ["customer-owned", "managed", "unknown"]},
+    "teamSize": {"type": "integer", "minimum": 1, "maximum": 10000},
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state", "ownerRole", "decidedAt", "note"],
+        "properties": {
+          "state": {"enum": ["pending", "approved", "declined", "deferred", "not-applicable"]},
+          "ownerRole": {"type": ["string", "null"]},
+          "decidedAt": {"type": ["string", "null"], "format": "date-time"},
+          "note": {"type": "string", "maxLength": 240}
+        }
+      }
+    }
+  }
+}
